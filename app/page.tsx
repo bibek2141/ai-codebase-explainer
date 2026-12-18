@@ -2,6 +2,7 @@
 
 import { useCompletion } from "@ai-sdk/react";
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 
 export default function Home() {
   const [repoUrl, setRepoUrl] = useState("");
@@ -40,8 +41,8 @@ export default function Home() {
       </form>
       {error && <p className="mt-6 text-red-400">{error.message}</p>}
       {completion && (
-        <div className="mt-8 whitespace-pre-wrap rounded-xl border border-zinc-800 p-6 leading-relaxed">
-          {completion}
+        <div className="prose prose-invert mt-8 max-w-none rounded-xl border border-zinc-800 p-6">
+          <ReactMarkdown>{completion}</ReactMarkdown>
         </div>
       )}
     </main>
