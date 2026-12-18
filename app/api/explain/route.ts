@@ -18,13 +18,12 @@ function isRateLimited(ip: string) {
   return false;
 }
 export async function POST(req: Request) {
-  const ip =
-  req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
-if (isRateLimited(ip)) {
-  return new Response("Rate limit reached. Try again in an hour.", {
-    status: 429,
-  });
-}
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
+  if (isRateLimited(ip)) {
+    return new Response("Rate limit reached. Try again in an hour.", {
+      status: 429,
+    });
+  }
   const { prompt } = await req.json();
   const parsed = parseRepoUrl(prompt);
   if (!parsed) {
