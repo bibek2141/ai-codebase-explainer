@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.145",
+    "@ai-sdk/react": "^4.0.210",
+    "ai": "^7.1.14",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
